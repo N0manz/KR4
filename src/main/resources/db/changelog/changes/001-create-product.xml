@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <!--
+        Task 9.1, steps 3-5: create the "product" table and seed two rows.
+        The "count" entity field maps to the "item_count" column because
+        COUNT is a SQL reserved word.
+    -->
+    <changeSet id="001-create-product" author="kr4">
+        <createTable tableName="product">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="item_count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <insert tableName="product">
+            <column name="title" value="Mechanical Keyboard"/>
+            <column name="price" valueNumeric="2990.00"/>
+            <column name="item_count" valueNumeric="15"/>
+        </insert>
+        <insert tableName="product">
+            <column name="title" value="Wireless Mouse"/>
+            <column name="price" valueNumeric="1290.00"/>
+            <column name="item_count" valueNumeric="42"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
